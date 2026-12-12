@@ -1,0 +1,380 @@
+photo_id,label_species,verdict,reason
+c73601999,Thalassoma pavo,flag,starfish main subject
+c80619039,Thalassoma pavo,pass,
+c101620678,Thalassoma pavo,flag,other fish in frame
+c101620718,Thalassoma pavo,flag,group of fish
+c101621983,Thalassoma pavo,flag,multiple small fish
+c113350739,Thalassoma pavo,flag,group of fish
+c7617172,Thalassoma pavo,flag,combers not ornate wrasse
+c8831441,Thalassoma pavo,flag,school of fish
+c26413643,Thalassoma pavo,pass,
+c80619046,Thalassoma pavo,pass,
+c101620822,Thalassoma pavo,flag,small distant fish
+c159784492,Thalassoma pavo,pass,
+c25650212,Sarpa salpa,flag,school/group of fish
+c65006739,Sarpa salpa,flag,school/group of fish
+c68039758,Sarpa salpa,flag,school/group of fish
+c68039765,Sarpa salpa,flag,school/group of fish
+c101620555,Sarpa salpa,flag,school/group of fish
+c101620781,Sarpa salpa,flag,school/group of fish
+c101621434,Sarpa salpa,flag,school/group of fish
+c101621760,Sarpa salpa,flag,school/group of fish
+c101621844,Sarpa salpa,flag,school/group of fish
+c101621861,Sarpa salpa,flag,school/group of fish
+c101621890,Sarpa salpa,flag,school/group of fish
+c122998925,Sarpa salpa,flag,school/group of fish
+c122998926,Sarpa salpa,flag,school/group of fish
+c16347150,Sarpa salpa,flag,uncertain species on board
+c20423014,Sarpa salpa,pass,
+c26423295,Sarpa salpa,flag,school/group of fish
+c26423321,Sarpa salpa,flag,school/group of fish
+c26423323,Sarpa salpa,flag,school/group of fish
+c65006993,Sarpa salpa,flag,school/group of fish
+c68039736,Sarpa salpa,flag,school/group of fish
+c73602195,Sarpa salpa,flag,school/group of fish
+c101620549,Sarpa salpa,flag,school/group of fish
+c101621876,Sarpa salpa,flag,school/group of fish
+c101621891,Sarpa salpa,flag,school/group of fish
+c101621972,Sarpa salpa,flag,school/group of fish
+c101623261,Sarpa salpa,flag,school/group of fish
+c101623262,Sarpa salpa,flag,school/group of fish
+c195641103,Sarpa salpa,flag,school/group of fish
+c195641105,Sarpa salpa,flag,school/group of fish
+c199409392,Sarpa salpa,flag,school/group of fish
+c199409393,Sarpa salpa,flag,school/group of fish
+c7792900,Sarpa salpa,flag,school/group of fish
+c101620703,Sarpa salpa,flag,school/group of fish
+c101621969,Sarpa salpa,flag,school/group of fish
+c7627970,Diplodus vulgaris,flag,distant small fish
+c25904994,Diplodus vulgaris,pass,
+c25904997,Diplodus vulgaris,flag,other fish behind main subject
+c28625703,Diplodus vulgaris,flag,two fish
+c101334263,Diplodus vulgaris,pass,
+c101620242,Diplodus vulgaris,flag,small fish top-down uncertain
+c137166464,Diplodus vulgaris,pass,
+c4003889,Diplodus sargus,flag,other fish partial in frame
+c7813443,Diplodus sargus,pass,
+c7972181,Diplodus sargus,flag,blurry and other fish partial in frame
+c16078579,Diplodus sargus,flag,tiny distant fish
+c25904959,Diplodus sargus,pass,
+c25904961,Diplodus sargus,flag,second fish in frame
+c45068756,Diplodus sargus,flag,multiple fish other species in frame
+c73602209,Diplodus sargus,pass,
+c5173541,Diplodus sargus,pass,
+c6739513,Diplodus sargus,pass,
+c120523455,Diplodus sargus,flag,cooked fish on plate
+c8247254,Sparisoma cretense,pass,
+c25904704,Sparisoma cretense,flag,looks like lizardfish not parrotfish
+c25904705,Sparisoma cretense,pass,
+c25904707,Sparisoma cretense,flag,other small fish in frame
+c25904709,Sparisoma cretense,flag,looks like lizardfish not parrotfish
+c28625909,Sparisoma cretense,flag,other fish partial in frame
+c101620211,Sparisoma cretense,pass,
+c101620682,Sparisoma cretense,pass,
+c101621999,Sparisoma cretense,pass,
+c113350717,Sparisoma cretense,flag,multiple fish other species
+c113350752,Sparisoma cretense,flag,other fish in frame
+c113350813,Sparisoma cretense,flag,group of fish mixed
+c161354216,Sparisoma cretense,pass,
+c3906677,Oblada melanura,flag,group of fish
+c26415493,Oblada melanura,pass,
+c26415542,Oblada melanura,flag,school of small fish
+c25972357,Mullus surmuletus,pass,
+c25972358,Mullus surmuletus,flag,two fish
+c25972359,Mullus surmuletus,flag,other fish partial in frame
+c26414760,Mullus surmuletus,pass,
+c49684751,Mullus surmuletus,flag,market stall mixed species
+c101620808,Mullus surmuletus,flag,two fish
+c101620835,Mullus surmuletus,flag,two fish
+c107866665,Mullus surmuletus,pass,
+c191911123,Mullus surmuletus,flag,cooked fillets on plate
+c7601023,Mullus surmuletus,flag,two fish
+c7601470,Mullus surmuletus,pass,
+c25972360,Mullus surmuletus,pass,
+c26414759,Mullus surmuletus,pass,
+c39169722,Mullus surmuletus,flag,market pile multiple fish
+c101620791,Mullus surmuletus,flag,group of juvenile fish
+c147075897,Mullus surmuletus,flag,two fish
+c154920168,Mullus surmuletus,pass,
+c154920169,Mullus surmuletus,pass,
+c160332666,Mullus surmuletus,flag,otoliths not a fish
+c160332670,Mullus surmuletus,flag,otoliths not a fish
+c160419149,Mullus surmuletus,pass,
+c10968556,Mullus surmuletus,flag,market pile multiple fish
+c152021559,Mullus surmuletus,flag,market pile multiple fish
+c154983744,Mullus surmuletus,pass,
+c154983746,Mullus surmuletus,pass,
+c155085790,Mullus surmuletus,pass,
+c156016190,Mullus surmuletus,pass,
+c156016194,Mullus surmuletus,pass,
+c156016199,Mullus surmuletus,pass,
+c157807523,Mullus surmuletus,pass,
+c157807532,Mullus surmuletus,pass,
+c157807545,Mullus surmuletus,pass,
+c157807548,Mullus surmuletus,pass,
+c157807553,Mullus surmuletus,flag,head close-up partial fish
+c157807555,Mullus surmuletus,pass,
+c157807558,Mullus surmuletus,flag,head close-up partial fish
+c160419177,Mullus surmuletus,pass,
+c160419182,Mullus surmuletus,pass,
+c160419200,Mullus surmuletus,pass,
+c160419210,Mullus surmuletus,pass,
+c160419221,Mullus surmuletus,pass,
+c160419227,Mullus surmuletus,pass,
+c160419339,Mullus surmuletus,pass,
+c160419345,Mullus surmuletus,pass,
+c160419348,Mullus surmuletus,pass,
+c160419358,Mullus surmuletus,pass,
+c160419364,Mullus surmuletus,pass,
+c160419372,Mullus surmuletus,pass,
+c7694700,Mullus surmuletus,flag,market pile multiple fish
+c101333765,Mullus surmuletus,flag,other small fish in frame
+c158147457,Mullus surmuletus,flag,head close-up partial fish
+c158147465,Mullus surmuletus,flag,fin and scales close-up partial
+c158147475,Mullus surmuletus,flag,eye close-up partial
+c158147485,Mullus surmuletus,flag,eye close-up partial
+c3906669,Epinephelus marginatus,flag,head front view partial fish
+c4178351,Epinephelus marginatus,flag,head only partial fish
+c101333722,Epinephelus marginatus,flag,small camouflaged fish uncertain
+c141522004,Epinephelus marginatus,pass,
+c151987879,Epinephelus marginatus,pass,
+c151987880,Epinephelus marginatus,pass,
+c159784854,Epinephelus marginatus,pass,
+c202204650,Epinephelus marginatus,pass,
+c3165988,Epinephelus marginatus,flag,front half only partial fish
+c4782009,Epinephelus marginatus,pass,
+c7972136,Epinephelus marginatus,flag,other fish partial in frame
+c18171758,Epinephelus marginatus,pass,
+c59316679,Dicentrarchus labrax,flag,two fish
+c59689159,Dicentrarchus labrax,pass,
+c59689276,Dicentrarchus labrax,flag,cooked fish on grill
+c59689290,Dicentrarchus labrax,flag,cooked fish on grill
+c152020151,Dicentrarchus labrax,flag,market stall multiple fish
+c153623368,Dicentrarchus labrax,flag,two fish one unclear
+c154920207,Dicentrarchus labrax,flag,head only partial fish
+c155030110,Dicentrarchus labrax,pass,
+c155030112,Dicentrarchus labrax,pass,
+c155030114,Dicentrarchus labrax,pass,
+c155030116,Dicentrarchus labrax,pass,
+c193592974,Dicentrarchus labrax,pass,
+c5906866,Dicentrarchus labrax,pass,
+c8326791,Dicentrarchus labrax,flag,multiple fish and crab
+c10652865,Dicentrarchus labrax,pass,
+c20787738,Dicentrarchus labrax,flag,market stall mixed species
+c26414194,Dicentrarchus labrax,flag,head close-up partial fish
+c26414195,Dicentrarchus labrax,flag,second fish behind main subject
+c26414198,Dicentrarchus labrax,flag,two fish
+c26414199,Dicentrarchus labrax,pass,
+c26414205,Dicentrarchus labrax,pass,
+c125390724,Dicentrarchus labrax,pass,
+c125390726,Dicentrarchus labrax,flag,tail close-up partial fish
+c125390727,Dicentrarchus labrax,flag,front half only partial fish
+c125390742,Dicentrarchus labrax,flag,head close-up partial fish
+c125390743,Dicentrarchus labrax,flag,head close-up partial fish
+c125390744,Dicentrarchus labrax,flag,partial body only
+c125390769,Dicentrarchus labrax,pass,
+c125390771,Dicentrarchus labrax,pass,
+c125390773,Dicentrarchus labrax,pass,
+c125390783,Dicentrarchus labrax,pass,
+c125390784,Dicentrarchus labrax,pass,
+c125390792,Dicentrarchus labrax,pass,
+c125390793,Dicentrarchus labrax,pass,
+c125390795,Dicentrarchus labrax,flag,tail close-up partial fish
+c125390796,Dicentrarchus labrax,pass,
+c125390806,Dicentrarchus labrax,pass,
+c125390809,Dicentrarchus labrax,pass,
+c125390813,Dicentrarchus labrax,flag,head close-up partial fish
+c125390815,Dicentrarchus labrax,pass,
+c125390817,Dicentrarchus labrax,pass,
+c125390819,Dicentrarchus labrax,pass,
+c140043834,Dicentrarchus labrax,pass,
+c193593234,Dicentrarchus labrax,pass,
+c5906862,Dicentrarchus labrax,pass,
+c8735959,Dicentrarchus labrax,flag,market pile multiple fish
+c25501638,Dicentrarchus labrax,pass,
+c57266898,Dicentrarchus labrax,flag,market pile multiple fish
+c158820780,Dicentrarchus labrax,flag,larvae not identifiable fish
+c158820787,Dicentrarchus labrax,flag,larvae not identifiable fish
+c158820794,Dicentrarchus labrax,flag,larvae not identifiable fish
+c158820797,Dicentrarchus labrax,flag,larvae not identifiable fish
+c158820804,Dicentrarchus labrax,flag,larvae not identifiable fish
+c158820808,Dicentrarchus labrax,flag,larva not identifiable fish
+c158820815,Dicentrarchus labrax,flag,larvae not identifiable fish
+c158820821,Dicentrarchus labrax,flag,larvae not identifiable fish
+c158820827,Dicentrarchus labrax,flag,larvae not identifiable fish
+c158820834,Dicentrarchus labrax,flag,larvae not identifiable fish
+c158820839,Dicentrarchus labrax,flag,larva not identifiable fish
+c158820845,Dicentrarchus labrax,flag,larvae not identifiable fish
+c158820850,Dicentrarchus labrax,flag,larvae not identifiable fish
+c171390093,Dicentrarchus labrax,flag,tiny fish in hands species unclear
+c171390100,Dicentrarchus labrax,flag,tiny fish in hands species unclear
+c171390108,Dicentrarchus labrax,flag,tiny fish species unclear
+c193593309,Dicentrarchus labrax,pass,
+c167645207,Dicentrarchus labrax,flag,two fish in tray
+c198222636,Dicentrarchus labrax,flag,small distant fish uncertain species
+c198223113,Dicentrarchus labrax,flag,tiny distant fish
+c199408669,Dicentrarchus labrax,flag,spotted juvenile uncertain species
+c199408670,Dicentrarchus labrax,flag,tiny distant fish
+c15546443,Sparus aurata,flag,two fish
+c27317535,Sparus aurata,flag,multiple fish
+c67420366,Sparus aurata,flag,market multiple fish
+c94981216,Sparus aurata,flag,market pile multiple fish
+c120400344,Sparus aurata,flag,market multiple fish
+c150797087,Sparus aurata,flag,no fish visible night scene
+c152021737,Sparus aurata,flag,other fish parts around subject
+c159361649,Sparus aurata,flag,syringe no fish
+c159361653,Sparus aurata,flag,sample vial no fish
+c159361661,Sparus aurata,flag,head partial with tag
+c159361664,Sparus aurata,flag,school or lab dissection not whole single fish
+c159361671,Sparus aurata,flag,school or lab dissection not whole single fish
+c159372080,Sparus aurata,flag,school or lab dissection not whole single fish
+c159461865,Sparus aurata,flag,school or lab dissection not whole single fish
+c159461868,Sparus aurata,flag,school or lab dissection not whole single fish
+c159461875,Sparus aurata,flag,school or lab dissection not whole single fish
+c159461880,Sparus aurata,flag,school or lab dissection not whole single fish
+c159461885,Sparus aurata,flag,school or lab dissection not whole single fish
+c159461892,Sparus aurata,flag,school or lab dissection not whole single fish
+c159461898,Sparus aurata,flag,school or lab dissection not whole single fish
+c159461902,Sparus aurata,flag,school or lab dissection not whole single fish
+c159461909,Sparus aurata,flag,school or lab dissection not whole single fish
+c159461915,Sparus aurata,flag,school or lab dissection not whole single fish
+c159461922,Sparus aurata,flag,school or lab dissection not whole single fish
+c159461927,Sparus aurata,flag,school or lab dissection not whole single fish
+c159461933,Sparus aurata,flag,school or lab dissection not whole single fish
+c177505386,Sparus aurata,flag,market multiple fish
+c4237948,Sparus aurata,flag,red bream uncertain species
+c6371569,Sparus aurata,pass,
+c7502210,Sparus aurata,flag,aquarium multiple fish
+c7502219,Sparus aurata,flag,aquarium school
+c7536226,Sparus aurata,pass,
+c7946648,Sparus aurata,flag,aquarium multiple fish
+c14267394,Sparus aurata,pass,
+c20825139,Sparus aurata,pass,
+c26423362,Sparus aurata,pass,
+c26423363,Sparus aurata,flag,two juvenile fish
+c26423364,Sparus aurata,flag,two juvenile fish
+c26423365,Sparus aurata,pass,
+c26423366,Sparus aurata,pass,
+c37319912,Sparus aurata,flag,squid not a fish
+c144520717,Sparus aurata,flag,fish on barbecue distant
+c144520718,Sparus aurata,flag,mixed fish on barbecue
+c145353617,Sparus aurata,flag,x-ray skeleton
+c195642646,Sparus aurata,flag,blurry no fish visible
+c64812059,Sparus aurata,flag,teeth close-up partial
+c142095502,Sparus aurata,flag,market multiple fish
+c152836573,Sparus aurata,flag,fillet pieces in box
+c4237949,Sparus aurata,flag,red bream uncertain species
+c71464641,Sparus aurata,flag,cooked fillet on plate
+c77144470,Sparus aurata,flag,cooked fish in bowl
+c120108237,Sparus aurata,flag,cooked fish on plate
+c132483569,Sparus aurata,flag,cooked fish on plate
+c144581718,Sparus aurata,flag,cooked red fish on plate wrong species
+c196955787,Sparus aurata,flag,market pile multiple fish
+c63906749,Sparus aurata,flag,cooked fish on plate
+c85497586,Sparus aurata,flag,cooked fish on plate
+c25191191,Diplodus puntazzo,pass,
+c198225294,Diplodus puntazzo,flag,small blurry fish uncertain
+c8258190,Mycteroperca fusca,flag,front half only partial fish
+c34112765,Mycteroperca fusca,flag,distant small grouper uncertain mero/abade
+c159351444,Mycteroperca fusca,pass,
+c3906676,Muraena helena,flag,head close-up partial eel
+c3907072,Muraena helena,flag,head only with diver partial
+c25985670,Muraena helena,pass,
+c101333848,Muraena helena,flag,other small fish in frame
+c25985669,Muraena helena,flag,many other fish in frame
+c28625783,Muraena helena,flag,multiple eels
+c113350776,Muraena helena,flag,head only partial eel
+c149148406,Muraena helena,pass,
+c26286718,Boops boops,flag,partial fish head only
+c26415276,Boops boops,flag,school of small fish
+c26415277,Boops boops,flag,multiple fish
+c26415278,Boops boops,pass,
+c155156556,Boops boops,flag,dissection close-up not whole fish
+c155156560,Boops boops,flag,dissection close-up not whole fish
+c155156562,Boops boops,flag,dissection close-up not whole fish
+c155156565,Boops boops,flag,dissection close-up not whole fish
+c155156610,Boops boops,pass,
+c155156617,Boops boops,flag,dissection close-up not whole fish
+c156016122,Boops boops,flag,dissection close-up not whole fish
+c156016126,Boops boops,flag,dissection close-up not whole fish
+c156016129,Boops boops,flag,dissection close-up not whole fish
+c156016132,Boops boops,flag,dissection close-up not whole fish
+c156016168,Boops boops,flag,dissection close-up not whole fish
+c156016171,Boops boops,flag,dissection close-up not whole fish
+c156016175,Boops boops,flag,dissection close-up not whole fish
+c7794248,Boops boops,flag,school of fish species unclear
+c108144026,Boops boops,flag,diagram not a fish photo
+c7965320,Diplodus cervinus,flag,mixed group of fish
+c8247247,Diplodus cervinus,flag,group of fish
+c106290494,Diplodus cervinus,flag,group of fish
+c309801,Balistes capriscus,pass,
+c26286568,Balistes capriscus,pass,
+c42089626,Balistes capriscus,flag,skeleton not whole fish
+c76840064,Balistes capriscus,pass,
+c154727346,Balistes capriscus,flag,multiple fish in aquarium
+c184698125,Balistes capriscus,flag,skeleton not whole fish
+c8980260,Balistes capriscus,pass,
+c8980254,Serranus atricauda,flag,head close-up partial fish
+c34112687,Serranus atricauda,flag,small distant fish
+c1222706,Seriola dumerili,flag,hanging fish distant uncertain plus market scene
+c18151255,Seriola dumerili,pass,
+c18305818,Seriola dumerili,pass,
+c20057402,Seriola dumerili,pass,
+c20057422,Seriola dumerili,pass,
+c25971989,Seriola dumerili,pass,
+c27506876,Seriola dumerili,flag,multiple fish
+c84227547,Seriola dumerili,flag,tiny inset image
+c84227594,Seriola dumerili,pass,
+c107181935,Seriola dumerili,pass,
+c107476832,Seriola dumerili,pass,
+c1219285,Seriola dumerili,flag,cooked fish remains on plate
+c1380158,Seriola dumerili,flag,sashimi bowl not whole fish
+c3943747,Seriola dumerili,flag,sushi not whole fish
+c21915289,Seriola dumerili,flag,sashimi not whole fish
+c132382311,Seriola dumerili,flag,sushi not whole fish
+c26423383,Spondyliosoma cantharus,flag,group of fish
+c101333703,Spondyliosoma cantharus,pass,
+c24209465,Spondyliosoma cantharus,flag,pile of fish
+c25904808,Dentex dentex,pass,
+c107958958,Dentex dentex,flag,banded fish looks like zebra bream not dentex - uncertain
+c181684909,Dentex dentex,flag,banded fish uncertain species
+c6355362,Pagrus pagrus,pass,
+c7805063,Pagrus pagrus,flag,display multiple fish
+c8247214,Pomadasys incisus,flag,school of fish
+c107866523,Pomadasys incisus,flag,school of fish
+c113548253,Pomadasys incisus,flag,composite two-panel image
+c24953920,Sarda sarda,pass,
+c69645924,Sarda sarda,flag,market pile many small fish
+c152002475,Sarda sarda,flag,market multiple fish
+c168910788,Sarda sarda,pass,
+c109659527,Sarda sarda,flag,sliced meat on plate not whole fish
+c109659531,Sarda sarda,flag,sliced meat on plate not whole fish
+c109659532,Sarda sarda,flag,sliced meat on plate not whole fish
+c109659536,Sarda sarda,flag,sliced meat on plate not whole fish
+c109659538,Sarda sarda,flag,sliced meat on plate not whole fish
+c155156977,Scomber colias,flag,otoliths not a fish
+c155156979,Scomber colias,flag,otoliths not a fish
+c155156984,Scomber colias,flag,otoliths not a fish
+c155156994,Scomber colias,flag,otoliths not a fish
+c155157000,Scomber colias,flag,otoliths not a fish
+c155157009,Scomber colias,flag,otoliths not a fish
+c155157014,Scomber colias,flag,otoliths not a fish
+c29888620,Trachurus trachurus,pass,
+c76634268,Trachurus trachurus,flag,flatworm/leech not a fish
+c155156568,Trachurus trachurus,flag,otoliths not a fish
+c155156571,Trachurus trachurus,flag,otoliths not a fish
+c155156573,Trachurus trachurus,flag,otoliths not a fish
+c155156576,Trachurus trachurus,flag,otoliths not a fish
+c155156579,Trachurus trachurus,flag,otoliths not a fish
+c155156583,Trachurus trachurus,flag,otoliths not a fish
+c155156586,Trachurus trachurus,flag,otoliths not a fish
+c155156589,Trachurus trachurus,flag,otoliths not a fish
+c155156591,Trachurus trachurus,flag,otoliths not a fish
+c155156596,Trachurus trachurus,flag,otoliths not a fish
+c155156601,Trachurus trachurus,flag,otoliths not a fish
+c155156603,Trachurus trachurus,flag,otoliths not a fish
+c155156608,Trachurus trachurus,flag,otoliths not a fish
+c157507252,Trachurus trachurus,flag,jellyfish not a fish
+c159372216,Trachurus trachurus,flag,school of fish
+c159741266,Trachurus trachurus,flag,otoliths not a fish
+c191963125,Trachurus trachurus,flag,market fish and fillets
