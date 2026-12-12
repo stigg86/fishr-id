@@ -1,0 +1,26 @@
+scientific_name,english_name,canarian_name,status,gbif_total_obs_with_image_2026-12-12,gbif_cc0_ccby_obs_2026-12-12,claude_note_total,claude_note_cc0_ccby,check
+Thalassoma pavo,Ornate wrasse,pejeverde,v1,8064,1369,8064,1369,match
+Sarpa salpa,Salema,salema,v1,8065,1215,8065,1215,match
+Diplodus vulgaris,Two-banded sea bream,seifía,v1,7496,1163,7496,1163,match
+Diplodus sargus,White sea bream,sargo,v1,6638,1016,6638,1016,match
+Sparisoma cretense,Parrotfish,vieja,v1,3685,960,3685,960,match
+Oblada melanura,Saddled bream,galana,v1,4884,792,4884,792,match
+Mullus surmuletus,Striped red mullet,salmonete,v1,4273,551,4273,551,match
+Epinephelus marginatus,Dusky grouper,mero,v1,4403,448,4403,448,match
+Dicentrarchus labrax,European sea bass,lubina,v1,2286,412,2286,412,match
+Sparus aurata,Gilt-head bream,dorada,v1,2443,303,2443,303,match
+Diplodus puntazzo,Sharpsnout bream,sargo picudo,v1,2242,298,2242,298,match
+Mycteroperca fusca,Island (Canary) grouper,abade,v1,577,296,577,296,match
+Muraena helena,Mediterranean moray,morena,v1,3361,290,3361,290,match
+Boops boops,Bogue,boga,v1,1600,233,1600,233,match
+Diplodus cervinus,Zebra sea bream,sargo breado,v1,1228,227,1228,227,match
+Balistes capriscus,Grey triggerfish,gallo cochino,v1,1554,207,1554,207,match
+Serranus atricauda,Blacktail comber,cabrilla negra,v1.1,418,120,418,120,match
+Seriola dumerili,Greater amberjack,medregal,v1.1,1104,117,1104,117,match
+Spondyliosoma cantharus,Black sea bream,chopa,v1.1,964,91,964,91,match
+Dentex dentex,Common dentex,sama de pluma,v1.1,823,86,823,86,match
+Pagrus pagrus,Red porgy,bocinegro,v1.1,689,83,689,83,match
+Pomadasys incisus,Bastard grunt,roncador,excluded,293,57,293,57,match
+Sarda sarda,Atlantic bonito,bonito,excluded,209,40,209,40,match
+Scomber colias,Atlantic chub mackerel,caballa,excluded,147,24,147,24,match
+Trachurus trachurus,Atlantic horse mackerel,chicharro,excluded,135,20,135,20,match

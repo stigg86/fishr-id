@@ -1,0 +1,26 @@
+scientific_name,english_name,canarian_name,status,gbif_total_obs_with_image,gbif_cc0_ccby_obs,notes
+Thalassoma pavo,Ornate wrasse,pejeverde,v1,8064,1369,
+Sarpa salpa,Salema,salema,v1,8065,1215,
+Diplodus vulgaris,Two-banded sea bream,seifía,v1,7496,1163,Diplodus confusion group
+Diplodus sargus,White sea bream,sargo,v1,6638,1016,Canary form D. s. cadenati; roll subspecies up
+Sparisoma cretense,Parrotfish,vieja,v1,3685,960,
+Oblada melanura,Saddled bream,galana,v1,4884,792,Small silver sparid confusion group
+Mullus surmuletus,Striped red mullet,salmonete,v1,4273,551,
+Epinephelus marginatus,Dusky grouper,mero,v1,4403,448,Confusable with Mycteroperca fusca
+Dicentrarchus labrax,European sea bass,lubina,v1,2286,412,
+Sparus aurata,Gilt-head bream,dorada,v1,2443,303,Gold band fades after death
+Diplodus puntazzo,Sharpsnout bream,sargo picudo,v1,2242,298,Diplodus confusion group
+Mycteroperca fusca,Island (Canary) grouper,abade,v1,577,296,Macaronesian endemic; confusable with dusky grouper
+Muraena helena,Mediterranean moray,morena,v1,3361,290,
+Boops boops,Bogue,boga,v1,1600,233,Small silver sparid confusion group
+Diplodus cervinus,Zebra sea bream,sargo breado,v1,1228,227,Diplodus confusion group
+Balistes capriscus,Grey triggerfish,gallo cochino,v1,1554,207,
+Serranus atricauda,Blacktail comber,cabrilla negra,v1.1,418,120,Below ~150 usable-image floor for v1
+Seriola dumerili,Greater amberjack,medregal,v1.1,1104,117,Pelagic; needs own angler photos
+Spondyliosoma cantharus,Black sea bream,chopa,v1.1,964,91,
+Dentex dentex,Common dentex,sama de pluma,v1.1,823,86,
+Pagrus pagrus,Red porgy,bocinegro,v1.1,689,83,
+Pomadasys incisus,Bastard grunt,roncador,excluded,293,57,Too little licensed data
+Sarda sarda,Atlantic bonito,bonito,excluded,209,40,Pelagic; diver-photo bias
+Scomber colias,Atlantic chub mackerel,caballa,excluded,147,24,Pelagic; diver-photo bias; merge to Scomber sp. if added
+Trachurus trachurus,Atlantic horse mackerel,chicharro,excluded,135,20,Pelagic; merge to Trachurus sp. if added

@@ -1,0 +1,19 @@
+# Downloaded metadata (tens of GB) and training images never go in git
+*.tar.gz
+*.csv.gz
+data/images/
+data/metadata/
+data/manifest_v1.csv
+ATTRIBUTION.csv
+# Model shards are released, not committed (export/labels.json etc. are fine)
+export/*.bin
+*.h5
+*.keras
+*.onnx
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+
+# Field test photos stay private (spots/faces identifiable)
+eval/field_set/images/
