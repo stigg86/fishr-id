@@ -1,0 +1,43 @@
+scientific_name,english_name,group,proposed_status,gbif_total_obs_with_image,gbif_cc0_ccby_obs,commons_usable,canary_list_overlap,notes
+Scyliorhinus canicula,Lesser spotted dogfish,dogfish,uk_v1,3576,791,TBD,,Confusable with bull huss
+Raja clavata,Thornback ray,rays,uk_v1,1646,500,TBD,,Other rays below floor: keep them in other fish
+Dicentrarchus labrax,European bass,bass,uk_v1,2286,412,92,canary_v1,Shared class with Canary model
+Chelon labrosus,Thick-lipped grey mullet,mullets,uk_v1_group,1507,280,TBD,,Label as grey mullets (Chelon spp.); species split needs lip/fin detail
+Symphodus melops,Corkwing wrasse,wrasse,uk_v1,1154,263,TBD,,Male/female colour phases differ
+Labrus bergylta,Ballan wrasse,wrasse,uk_v1,1071,235,TBD,,Colour very variable
+Scyliorhinus stellaris,Bull huss (nursehound),dogfish,uk_v1,771,232,TBD,,Confusable with lesser spotted dogfish
+Pollachius pollachius,Pollack,gadoids,uk_v1,629,168,TBD,,Key lookalike: coalfish (lateral line + jaw)
+Gadus morhua,Atlantic cod,gadoids,uk_v1,949,149,TBD,,Borderline floor; food fish so Commons should help
+Taurulus bubalis,Long-spined sea scorpion,rockpool,uk_v1,839,148,TBD,,Borderline floor; LRF and rock-pool catch
+Conger conger,European conger,eels,uk_v1,1481,135,TBD,,Borderline floor but very distinctive shape
+Scomber scombrus,Atlantic mackerel,mackerels,uk_v1_group,1062,118,TBD,canary_excluded_genus,Label as Scomber spp. with S. colias (+24 usable); most-caught UK fish; own photos first priority
+Platichthys flesus,European flounder,flatfish,uk_v1_1,547,123,TBD,,Below floor; plaice/dab confusion group
+Sparus aurata,Gilthead sea bream,breams,uk_v1_shared,2443,303,75,canary_v1,Southern visitor in UK; class already exists
+Balistes capriscus,Grey triggerfish,triggerfish,uk_v1_shared,1554,207,16,canary_v1,Summer visitor in south-west UK; class already exists
+Mullus surmuletus,Striped red mullet,mullets_red,uk_optional_shared,4273,551,108,canary_v1,Rarely angler-caught in UK; cheap to keep because class exists
+Ctenolabrus rupestris,Goldsinny wrasse,wrasse,uk_v1_1,583,100,TBD,,Below floor
+Spondyliosoma cantharus,Black bream,breams,uk_v1_1,964,91,8,canary_v1_1,Important UK boat species; below floor
+Squalus acanthias,Spurdog,sharks,uk_v1_1,539,79,TBD,,
+Belone belone,Garfish,other,uk_v1_1,469,76,TBD,,Very distinctive; may work with fewer images
+Pollachius virens,Coalfish (saithe),gadoids,uk_v1_1,684,72,TBD,,Pollack lookalike; below floor
+Trisopterus luscus,Pouting (bib),gadoids,uk_v1_1,399,68,TBD,,Whiting/poor cod confusion group
+Pleuronectes platessa,European plaice,flatfish,uk_v1_1,312,64,TBD,,
+Galeorhinus galeus,Tope,sharks,uk_v1_1,467,59,TBD,,Smoothhound lookalike; landing rules (see doc)
+Chelidonichthys lucerna,Tub gurnard,gurnards,uk_v1_1,445,57,TBD,,
+Zeus faber,John Dory,other,uk_v1_1,395,56,TBD,,Very distinctive
+Raja undulata,Undulate ray,rays,other_fish,629,51,TBD,,
+Labrus mixtus,Cuckoo wrasse,wrasse,other_fish,463,46,TBD,,Male/female look like different fish
+Mustelus mustelus,Common smoothhound,smoothhounds,uk_v1_1_group,203,42,TBD,,Merge with M. asterias as smoothhound (Mustelus spp.) = 58
+Raja brachyura,Blonde ray,rays,other_fish,223,41,TBD,,
+Merlangius merlangus,Whiting,gadoids,uk_v1_1,236,37,TBD,,Food fish: check Commons
+Limanda limanda,Common dab,flatfish,other_fish,180,34,TBD,,
+Chelon ramada,Thin-lipped grey mullet,mullets,uk_v1_group,184,31,TBD,,Merged into grey mullets (Chelon spp.)
+Echiichthys vipera,Lesser weever,weevers,safety_card,203,24,TBD,,Venomous spines: safety card even before it is a class
+Trisopterus minutus,Poor cod,gadoids,other_fish,120,21,TBD,,
+Trachurus trachurus,Atlantic horse mackerel (scad),scads,uk_v1_1_group,135,20,26,canary_excluded,Label as Trachurus spp.; Commons 26 usable
+Merluccius merluccius,European hake,gadoids,other_fish,124,19,TBD,,Boat/offshore
+Raja microocellata,Small-eyed ray,rays,other_fish,117,18,TBD,,
+Mustelus asterias,Starry smoothhound,smoothhounds,uk_v1_1_group,99,16,TBD,,Merged into smoothhound (Mustelus spp.)
+Solea solea,Common sole,flatfish,other_fish,104,14,TBD,,
+Melanogrammus aeglefinus,Haddock,gadoids,other_fish,134,11,TBD,,Boat/offshore
+Molva molva,Common ling,gadoids,other_fish,63,9,TBD,,Boat/wreck species
