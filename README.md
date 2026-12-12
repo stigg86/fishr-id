@@ -145,3 +145,16 @@ eval/field_set/            field test set labels (photos stay out of git
 
 Training images and downloaded metadata are never committed to git — the
 repo holds the scripts that fetch them, the manifests, and the results.
+
+## Roadmap idea: ID game + regional expansion (Stig, 12 Dec 2026)
+
+Turn label collection into a game: daily 10 fish photos, guess the species,
+compare scores on WhatsApp (same format as the Spanish Daily Challenge).
+Player guesses become training labels; consensus = trusted label, disagreement
+flags hard cases. Gold-standard photos (known species) measure player accuracy
+and weight votes. Model guess revealed after player's — photos where humans
+beat the model go into the next training round (active learning).
+
+Regional expansion: Canary species v1 (current), UK species next (Stig's
+easiest audience to reach), worldwide as the long-term goal. Each region is a
+species list + dataset + field set; the pipeline and game are region-agnostic.
