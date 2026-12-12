@@ -138,6 +138,8 @@ docs/01_COMMONS_MINING.md  Wikimedia Commons harvest + label verification
 docs/02_DATASET_HUNT.md    other datasets, licence verdicts
 docs/03_CLIP_DOMAIN_FILTER.md  domain tagger design + validation
 docs/04_TRAINING_NOTEBOOK.md   how to run the notebook, gotchas, parity
+docs/05_UK_SPECIES_PACK.md     UK species counts, v1 set, minimum-size sources
+docs/06_ID_GAME_DESIGN.md      ID game: consensus, gold, anti-gaming, active learning
 MODEL_CARD.md              model details and honest metrics (after training)
 eval/field_set/            field test set labels (photos stay out of git
                            unless they're ours to publish)
