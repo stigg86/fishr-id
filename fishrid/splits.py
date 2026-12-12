@@ -94,13 +94,76 @@ def assign_splits(labels, groups, test_frac=0.15, val_frac=0.15,
     return split
 
 
+def halve_val(split, groups, labels, seed=0) -> np.ndarray:
+    """Split 'val' into 'val_stop' (early stopping) and 'val_cal'
+    (temperature + abstain threshold), by whole groups, stratified.
+
+    So no single set of images both picks the checkpoint and calibrates it.
+    """
+    split = np.asarray(split, dtype=object).copy()
+    idx = np.nonzero(split == "val")[0]
+    if len(idx) == 0:
+        return split
+    sgkf = StratifiedGroupKFold(n_splits=2, shuffle=True, random_state=seed)
+    lab = np.asarray(labels)[idx]
+    grp = np.asarray(groups)[idx]
+    try:
+        a, b = next(sgkf.split(np.zeros(len(idx)), lab, grp))
+    except ValueError:  # fewer than 2 groups (tiny smoke runs)
+        a, b = np.arange(len(idx)), np.array([], int)
+    split[idx[a]] = "val_stop"
+    split[idx[b]] = "val_cal"
+    return split
+
+
+def extend_frozen_split(df: pd.DataFrame, frozen: pd.DataFrame,
+                        hashes=None, frozen_hashes=None, max_dist=10):
+    """Apply a frozen split to a manifest that may contain new rows.
+
+    Rows in ``frozen`` keep their split and group. New rows go to 'train',
+    unless their photographer or a near-duplicate (pHash <= max_dist) is in
+    a frozen non-train split, in which case they are dropped. Nothing is
+    silently lost: returns (df_with_split, report dict).
+    """
+    from .images import near_duplicate_pairs
+    fz = frozen.set_index("photo_id")
+    df = df.copy()
+    known = df["photo_id"].isin(fz.index)
+    df.loc[known, "split"] = df.loc[known, "photo_id"].map(fz["split"])
+    df.loc[known, "group"] = df.loc[known, "photo_id"].map(fz["group"])
+    new = ~known
+    held = frozen[frozen["split"] != "train"]
+    held_observers = set(held["observer_id"].astype(str))
+    drop = new & df["observer_id"].astype(str).isin(held_observers)
+    if hashes is not None and frozen_hashes is not None and new.any():
+        held_mask = frozen["split"].ne("train").to_numpy()
+        hn = np.asarray(hashes, dtype=np.uint64)[new.to_numpy()]
+        hh = np.asarray(frozen_hashes, dtype=np.uint64)[held_mask]
+        if len(hn) and len(hh):
+            i, _ = near_duplicate_pairs(hn, hh, max_dist=max_dist)
+            new_pos = np.nonzero(new.to_numpy())[0]
+            drop.iloc[new_pos[np.unique(i)]] = True
+    df.loc[new & ~drop, "split"] = "train"
+    next_group = int(pd.to_numeric(frozen["group"]).max()) + 1 \
+        if len(frozen) else 0
+    df.loc[new & ~drop, "group"] = np.arange(
+        next_group, next_group + int((new & ~drop).sum()))
+    report = {"kept_frozen": int(known.sum()),
+              "missing_from_manifest": int((~fz.index.isin(df["photo_id"]))
+                                           .sum()),
+              "new_to_train": int((new & ~drop).sum()),
+              "new_dropped_leak_risk": int(drop.sum())}
+    return df[~drop].reset_index(drop=True), report
+
+
 def split_report(df: pd.DataFrame, label_col="label",
                  split_col="split", group_col="group") -> pd.DataFrame:
     tab = pd.crosstab(df[label_col], df[split_col])
-    for s in ("train", "val", "test"):
+    for s in ("train", "test"):
         if s not in tab:
             tab[s] = 0
-    tab = tab[["train", "val", "test"]]
+    tab = tab[[c for c in ("train", "val", "val_stop", "val_cal", "test")
+               if c in tab]]
     tab["test_photographers"] = (df[df[split_col] == "test"]
                                  .groupby(label_col)["observer_id"].nunique())
     tab = tab.fillna(0).astype(int)

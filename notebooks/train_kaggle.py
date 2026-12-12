@@ -22,11 +22,15 @@
 #      only ever used for evaluation.
 #    - `fishr-id-cache`: the `out/` folder of a previous run (manifest,
 #      images, tags). It skips the ~1 hour metadata stream and the downloads.
-# 3. Run once with `SMOKE_TEST = True` (≈10 min after the manifest exists).
-#    That exercises every stage on a few images before you spend GPU hours.
+# 3. **Session 1 = metadata only** (`STAGES = ["metadata"]`), then save
+#    `out/` as the `fishr-id-cache` dataset. `SMOKE_TEST = True` *refuses to
+#    run* without that cache, so a smoke test never starts a ~35 GB stream.
+# 4. Session 2: attach the cache, `SMOKE_TEST = True` (≈10 min). That
+#    exercises every stage on a few images before you spend GPU hours.
 #
-# **Licence rule enforced here:** only CC0 and CC-BY photos, research
-# grade. Every training image is credited in `ATTRIBUTION.csv`.
+# **Licence rule enforced here:** only CC0 and CC-BY photos (plus reviewed
+# CC0/PD/CC-BY Commons images). Every training image must have a row in
+# `ATTRIBUTION_final.csv`, or the run stops before training.
 
 # %%
 # ---------------------------------------------------------------- config ---
@@ -53,7 +57,8 @@ FT_EPOCHS, FT_LR = 25, 1e-4
 UNFREEZE_FRACTION = 0.5
 CLASS_BALANCE_ALPHA = 0.5   # 1 = natural frequencies, 0 = uniform classes
 PATIENCE = 5
-ABSTAIN_TARGET_ACC = 0.90   # chosen on val; the app says "not sure" below it
+ABSTAIN_TARGET_ACC = 0.90   # chosen on val_cal; the app says "not sure" below it
+TFJS_VERSION = "4.22.0"     # converter pin; parity/package.json pins the same runtime
 
 REPO_URL = "https://github.com/stigg86/fishr-id"
 WORK = "/kaggle/working"
@@ -107,6 +112,10 @@ def stage(name):
 
 # %%
 MANIFEST = f"{OUT}/manifest_v1.csv"
+if SMOKE_TEST and not os.path.exists(MANIFEST):
+    raise RuntimeError(
+        "SMOKE_TEST needs a cached manifest (attach fishr-id-cache). Run a "
+        "metadata-only session first: STAGES=['metadata'], SMOKE_TEST=False.")
 if stage("metadata") and not os.path.exists(MANIFEST):
     for t in ("taxa", "observations", "photos", "observers"):
         print(f"  {t}.csv.gz: {metadata.table_size_gb(t):.1f} GB")
@@ -187,8 +196,13 @@ if os.path.isdir(f"{FIELD_IN}/images") and os.path.exists(FIELD_LABELS):
 print(f"field set: {len(field)} photos attached")
 
 if stage("dedupe"):
-    h = np.array([images.phash_file(p) or 0 for p in manifest["path"]],
-                 dtype=np.uint64)
+    hl = [images.phash_file(p) for p in manifest["path"]]
+    unreadable = np.array([x is None for x in hl])
+    if unreadable.any():   # never let failed reads share a fake hash
+        print(f"  dropping {int(unreadable.sum())} unreadable images")
+        manifest = manifest[~unreadable].reset_index(drop=True)
+        hl = [x for x in hl if x is not None]
+    h = np.array(hl, dtype=np.uint64)
     di, dj = images.near_duplicate_pairs(h, max_dist=6)
     print(f"  near-duplicate pairs: {len(di):,}")
     uf = splits.UnionFind(len(manifest))
@@ -207,8 +221,11 @@ if stage("dedupe"):
     manifest["phash"] = h[keep].astype(str)
 
     if len(field):
-        fh = np.array([images.phash_file(p) or 0 for p in field["path"]],
-                      dtype=np.uint64)
+        fhl = [images.phash_file(p) for p in field["path"]]
+        if any(x is None for x in fhl):
+            raise RuntimeError("unreadable field-set photo: "
+                               f"{list(field['filename'][[x is None for x in fhl]])}")
+        fh = np.array(fhl, dtype=np.uint64)
         fi, fj = images.near_duplicate_pairs(fh, h, max_dist=8)
         if len(fi):
             leaks = pd.DataFrame({"field": field["filename"].values[fi]})
@@ -287,17 +304,39 @@ if stage("split"):
         print(f"  external images: {int((ext & ~drop).sum())} train, "
               f"{int(drop.sum())} dropped (grouped with iNat val/test)")
         manifest = manifest[~drop].reset_index(drop=True)
+    # Val does two jobs, so halve it by group: val_stop picks the checkpoint,
+    # val_cal fits temperature + abstain threshold. Neither is test data.
+    manifest["split"] = splits.halve_val(manifest["split"].values,
+                                         manifest["group"].values,
+                                         manifest["label"].values, seed=SEED)
     rep = splits.split_report(manifest)
     print(rep.to_string())
-    manifest[["photo_id", "label", "observer_id", "group", "split"]].to_csv(
-        SPLITS, index=False)
+    cols = ["photo_id", "label", "observer_id", "group", "split"] + \
+        (["phash"] if "phash" in manifest else [])
+    manifest[cols].to_csv(SPLITS, index=False)
     small = rep[rep["test"] < 20]
     if len(small):
         print("\nWARNING: <20 test images for:", list(small.index),
               "-> wide confidence intervals; say so on the model card.")
-else:  # reuse the frozen split from an earlier run
-    manifest = manifest.merge(pd.read_csv(SPLITS, dtype={"photo_id": str})[
-        ["photo_id", "group", "split"]], on="photo_id", how="inner")
+else:  # reuse the frozen split; new rows -> train unless they'd leak
+    frozen = pd.read_csv(SPLITS, dtype={"photo_id": str, "observer_id": str,
+                                        "phash": str})
+    has_h = "phash" in manifest and "phash" in frozen
+    manifest, rep = splits.extend_frozen_split(
+        manifest, frozen,
+        hashes=[np.uint64(int(s)) for s in manifest["phash"]] if has_h else None,
+        frozen_hashes=[np.uint64(int(s)) for s in frozen["phash"]] if has_h else None)
+    print("frozen split reused:", rep)
+
+# Every image that will be trained on must have an attribution row.
+from fishrid import attribution as attr
+att_tables = [attr.inat_rows(pd.read_csv(f"{OUT}/ATTRIBUTION.csv", dtype=str))]
+if os.path.exists(COMMONS):
+    att_tables.append(attr.commons_rows(cm_))
+final_att = attr.final_attribution(manifest["photo_id"], *att_tables)
+final_att.to_csv(f"{OUT}/ATTRIBUTION_final.csv", index=False)
+print(f"attribution: {len(final_att):,} rows ->",
+      final_att["source"].value_counts().to_dict())
 
 CLASS_NAMES = sorted(c for c in manifest["label"].unique()
                      if c != metadata.OTHER_LABEL)
@@ -308,10 +347,13 @@ OTHER_IDX = (CLASS_NAMES.index(metadata.OTHER_LABEL)
 cidx = {c: i for i, c in enumerate(CLASS_NAMES)}
 manifest["y"] = manifest["label"].map(cidx)
 tr = manifest[manifest["split"] == "train"]
-va = manifest[manifest["split"] == "val"]
+va = manifest[manifest["split"] == "val_stop"]   # early stopping / checkpoint
+vc = manifest[manifest["split"] == "val_cal"]    # temperature + abstain
+if len(vc) == 0:                                 # tiny smoke runs only
+    vc = va
 te = manifest[manifest["split"] == "test"]
-print(len(CLASS_NAMES), "classes |", len(tr), "train", len(va), "val",
-      len(te), "test")
+print(len(CLASS_NAMES), "classes |", len(tr), "train", len(va), "val_stop",
+      len(vc), "val_cal", len(te), "test")
 
 # %% [markdown]
 # ## 6 · Datasets + augmentation smoke check
@@ -345,6 +387,15 @@ if stage("train"):
     tfm.compile_model(model, HEAD_LR)
     model.fit(train_ds, steps_per_epoch=steps, epochs=HEAD_EPOCHS,
               validation_data=val_ds, verbose=2)
+    # Head-only model is the fallback checkpoint: fine-tuning must beat it
+    # on val_stop macro-F1 to replace it (and a crash mid-fine-tune still
+    # leaves a usable BEST on disk).
+    from sklearn.metrics import f1_score
+    head_f1 = float(f1_score(va["y"].values,
+                             model.predict(val_ds, verbose=0).argmax(1),
+                             average="macro", zero_division=0))
+    model.save(BEST)
+    print(f"head-only val_stop macro-F1 = {head_f1:.4f} (saved as fallback)")
 
     n_tr = tfm.set_finetune(base, UNFREEZE_FRACTION)
     print(f"fine-tuning {n_tr:,} backbone params")
@@ -352,7 +403,8 @@ if stage("train"):
     tfm.compile_model(model, tfm.cosine_with_warmup(FT_LR, total, steps))
     cbs = [tfm.MacroF1Callback(val_ds, va["y"].values),
            keras.callbacks.ModelCheckpoint(BEST, monitor="val_macro_f1",
-                                           mode="max", save_best_only=True),
+                                           mode="max", save_best_only=True,
+                                           initial_value_threshold=head_f1),
            keras.callbacks.EarlyStopping(monitor="val_macro_f1", mode="max",
                                          patience=PATIENCE,
                                          restore_best_weights=True),
@@ -364,11 +416,16 @@ if stage("train"):
 model = keras.models.load_model(BEST)
 
 # %% [markdown]
-# ## 8 · Temperature scaling + abstain threshold (validation split only)
+# ## 8 · Temperature scaling + abstain threshold (`val_cal` only)
+#
+# `val_cal` is a separate half of validation from the `val_stop` half that
+# chose the checkpoint, so the same images don't both select and calibrate
+# the model. (Smoke runs with too few groups fall back to `val_stop`.)
 
 # %%
-val_logits = tfm.predict_logits(model, val_ds)
-yv = va["y"].values
+cal_ds = tfm.eval_dataset(vc["path"].values, vc["y"].values, len(CLASS_NAMES), BATCH)
+val_logits = tfm.predict_logits(model, cal_ds)
+yv = vc["y"].values
 T = calib.fit_temperature(val_logits, yv)
 pv = calib.probs_from_logits(val_logits, T)
 thr = calib.choose_abstain_threshold(pv, yv, ABSTAIN_TARGET_ACC, OTHER_IDX)
@@ -398,7 +455,8 @@ def eval_frame(df, name):
 
 results = {"arch": ARCH, "temperature": T, "abstain": thr,
            "classes": CLASS_NAMES, "seed": SEED, "smoke_test": SMOKE_TEST,
-           "train_images": int(len(tr)), "val_images": int(len(va))}
+           "train_images": int(len(tr)), "val_stop_images": int(len(va)),
+           "val_cal_images": int(len(vc))}
 if stage("evaluate"):
     results["inat_test_all"] = eval_frame(te, "iNat test (all)")
     results["inat_test_out_of_water"] = eval_frame(
@@ -442,7 +500,8 @@ if stage("export"):
     venv = "/tmp/tfjs_env"
     if not os.path.exists(f"{venv}/bin/tensorflowjs_converter"):
         subprocess.run([sys.executable, "-m", "venv", venv], check=True)
-        subprocess.run([f"{venv}/bin/pip", "install", "-q", "tensorflowjs"],
+        subprocess.run([f"{venv}/bin/pip", "install", "-q",
+                        f"tensorflowjs=={TFJS_VERSION}"],
                        check=True)
     shutil.rmtree(WEB, ignore_errors=True)
     subprocess.run([f"{venv}/bin/tensorflowjs_converter",
@@ -484,7 +543,7 @@ if stage("export"):
 # Paste this block into MODEL_CARD.md, then commit `out/splits_v1.csv`,
 # `out/eval_results_*.json`, `out/coverage_manifest.csv` and
 # `out/licence_tally.csv` to the repo. **Don't commit** images, metadata or
-# model weights (they're released separately). `ATTRIBUTION.csv` ships with
+# model weights (they're released separately). `ATTRIBUTION_final.csv` ships with
 # the released model.
 
 # %%
