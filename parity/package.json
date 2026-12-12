@@ -1,0 +1,12 @@
+{
+  "name": "fishr-id-parity",
+  "private": true,
+  "type": "module",
+  "description": "Python-vs-TF.js parity test for the exported fishr-id model",
+  "scripts": {
+    "parity": "node parity_node.mjs"
+  },
+  "dependencies": {
+    "@tensorflow/tfjs": "^4.22.0"
+  }
+}

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fishr-id — domain labelling</title>
+<style>
+  :root { --bg:#0f1720; --fg:#e8eef4; --mut:#8fa1b3; --acc:#3fb5a6; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.4 system-ui, sans-serif; background:var(--bg); color:var(--fg); }
+  header { padding:10px 14px; display:flex; gap:12px; align-items:center; flex-wrap:wrap; border-bottom:1px solid #233; }
+  header .grow { flex:1; }
+  #stage { display:flex; flex-direction:column; align-items:center; padding:10px; }
+  #img { max-width:100%; max-height:62vh; border-radius:6px; background:#000; }
+  #meta { color:var(--mut); margin:6px 0 10px; font-size:13px; text-align:center; }
+  #btns { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:8px; width:100%; max-width:900px; }
+  button { background:#1b2733; color:var(--fg); border:1px solid #2c3d4d; border-radius:6px; padding:10px 8px; font-size:14px; cursor:pointer; }
+  button:hover { border-color:var(--acc); }
+  button.on { background:var(--acc); color:#04121a; border-color:var(--acc); }
+  .k { color:var(--mut); font-size:12px; }
+  input[type=file] { color:var(--mut); }
+  #help { color:var(--mut); font-size:13px; max-width:900px; margin:12px auto; padding:0 12px; }
+</style>
+</head>
+<body>
+<header>
+  <strong>fishr-id domain labels</strong>
+  <input type="file" id="file" accept=".csv">
+  <span id="progress" class="grow"></span>
+  <button id="prev">◀ Back</button>
+  <button id="dl">Download labels CSV</button>
+</header>
+<div id="stage">
+  <img id="img" alt="">
+  <div id="meta">Load a sample CSV with columns photo_id,image_url (from the notebook's domain_sample.csv).</div>
+  <div id="btns"></div>
+</div>
+<div id="help">
+  Pick what the photo <em>looks like</em>, not what the fish is. Keys: 1–7 to label, 0 or S to skip (unsure/several fish),
+  ← to go back. Progress is kept in this browser; download the CSV when done and commit it as
+  <code>data/domain_labels_&lt;yourname&gt;.csv</code>. Definitions: docs/03_CLIP_DOMAIN_FILTER.md.
+</div>
+<script>
+const DOMAINS = ["underwater","in_hand","on_surface","boat_deck","market_kitchen","aquarium","not_a_photo"];
+const NICE = {underwater:"Underwater", in_hand:"In hand", on_surface:"On rocks / ground",
+  boat_deck:"Boat deck", market_kitchen:"Market / kitchen", aquarium:"Aquarium", not_a_photo:"Not a photo"};
+let rows = [], labels = {}, i = 0, key = "fishrid-domain-labels";
+
+function store(){ try { localStorage.setItem(key, JSON.stringify({labels, i})); } catch(e) {} }
+function restore(){ try { const s = JSON.parse(localStorage.getItem(key) || "{}"); labels = s.labels || {}; i = s.i || 0; } catch(e) { labels = {}; i = 0; } }
+
+function parseCSV(text){
+  const out = []; let row = [], cur = "", q = false;
+  for (let c = 0; c < text.length; c++){
+    const ch = text[c];
+    if (q){ if (ch === '"'){ if (text[c+1] === '"'){ cur += '"'; c++; } else q = false; } else cur += ch; }
+    else if (ch === '"') q = true;
+    else if (ch === ','){ row.push(cur); cur = ""; }
+    else if (ch === '\n' || ch === '\r'){ if (ch === '\r' && text[c+1] === '\n') c++; row.push(cur); out.push(row); row = []; cur = ""; }
+    else cur += ch;
+  }
+  if (cur.length || row.length){ row.push(cur); out.push(row); }
+  const head = out.shift();
+  return out.filter(r => r.length === head.length).map(r => Object.fromEntries(head.map((h, k) => [h, r[k]])));
+}
+
+function render(){
+  if (!rows.length) return;
+  i = Math.max(0, Math.min(i, rows.length - 1));
+  const r = rows[i];
+  document.getElementById("img").src = r.image_url;
+  document.getElementById("meta").textContent = `#${i+1} · photo ${r.photo_id}` + (r.label ? ` · class: ${r.label}` : "");
+  const done = Object.keys(labels).length;
+  document.getElementById("progress").textContent = `${done} / ${rows.length} labelled`;
+  document.querySelectorAll("#btns button").forEach(b => b.classList.toggle("on", labels[r.photo_id] === b.dataset.d));
+  store();
+}
+
+function label(d){
+  if (!rows.length) return;
+  labels[rows[i].photo_id] = d;
+  i = Math.min(i + 1, rows.length - 1);
+  render();
+}
+
+const btns = document.getElementById("btns");
+DOMAINS.forEach((d, k) => {
+  const b = document.createElement("button"); b.dataset.d = d;
+  b.innerHTML = `${NICE[d]} <span class="k">${k+1}</span>`; b.onclick = () => label(d); btns.appendChild(b);
+});
+const skip = document.createElement("button"); skip.dataset.d = "skip";
+skip.innerHTML = `Skip / unsure <span class="k">0</span>`; skip.onclick = () => label("skip"); btns.appendChild(skip);
+
+document.getElementById("file").onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  rows = parseCSV(await f.text());
+  key = "fishrid-domain-labels:" + f.name;
+  restore(); render();
+};
+document.getElementById("prev").onclick = () => { i--; render(); };
+document.getElementById("dl").onclick = () => {
+  const lines = ["photo_id,domain"].concat(Object.entries(labels).map(([p, d]) => `${p},${d}`));
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([lines.join("\n") + "\n"], {type:"text/csv"}));
+  a.download = "domain_labels.csv"; a.click();
+};
+document.addEventListener("keydown", e => {
+  if (e.key >= "1" && e.key <= "7") label(DOMAINS[+e.key - 1]);
+  else if (e.key === "0" || e.key.toLowerCase() === "s") label("skip");
+  else if (e.key === "ArrowLeft") { i--; render(); }
+  else if (e.key === "ArrowRight") { i++; render(); }
+});
+</script>
+</body>
+</html>

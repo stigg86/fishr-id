@@ -17,3 +17,10 @@ __pycache__/
 
 # Field test photos stay private (spots/faces identifiable)
 eval/field_set/images/
+
+# Kaggle run outputs and local tooling
+out/
+parity/node_modules/
+parity/package-lock.json
+*.bin
+domain_emb.npy
