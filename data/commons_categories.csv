@@ -1,0 +1,32 @@
+species,category,depth,decision
+Thalassoma pavo,Quality images of Thalassoma pavo,1,descend
+Thalassoma pavo,Thalassoma pavo on stamps,1,deny
+Sarpa salpa,Quality images of Sarpa,1,descend
+Sarpa salpa,Sarpa salpa as food,1,descend
+Mullus surmuletus,Mullus surmuletus on stamps,1,deny
+Epinephelus marginatus,Epinephelus marginatus on stamps,1,deny
+Epinephelus marginatus,100 Brazilian real banknotes,1,skip-unrelated
+Epinephelus marginatus,Plastic Mero by Bordalo II (2019),1,skip-unrelated
+Dicentrarchus labrax,Dicentrarchus labrax illustrations,1,deny
+Dicentrarchus labrax,Seabass dishes,1,deny
+Sparus aurata,Aquaculture facilities at Baía d'Abra,1,skip-unrelated
+Sparus aurata,Sparus aurata as food,1,descend
+Sparus aurata,Sparus aurata illustrations,1,deny
+Sparus aurata,Sparus aurata in Aquarium de Canet-en-Roussillon,1,descend
+Muraena helena,Muraena helena in zoos,1,descend
+Muraena helena,Muraena helena illustrations,1,deny
+Muraena helena,Muraena helena in Aquarium de Canet-en-Roussillon,2,descend
+Muraena helena,Muraena helena in Aquarium Finisterrae,2,descend
+Boops boops,Boops as food,1,descend
+Balistes capriscus,Balistes capriscus in Grand Aquarium Saint-Malo,1,descend
+Balistes capriscus,Balistes capriscus illustrations,1,deny
+Seriola dumerili,Seriola dumerili as food,1,descend
+Seriola dumerili,Seriola dumerili on stamps,1,deny
+Spondyliosoma cantharus,Spondyliosoma cantharus illustrations,1,deny
+Spondyliosoma cantharus,Spondyliosoma cantharus as food,1,descend
+Spondyliosoma cantharus,Spondyliosoma cantharus in Grand Aquarium Saint-Malo,1,descend
+Sarda sarda,Sarda sarda illustrations,1,deny
+Sarda sarda,Sarda sarda as food,1,descend
+Scomber colias,Tinker mackerel as food,1,descend
+Trachurus trachurus,Horse-mackerel dishes of Spain,1,deny
+Trachurus trachurus,Trachurus trachurus illustrations,1,deny

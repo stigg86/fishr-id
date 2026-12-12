@@ -7,6 +7,6 @@
     "parity": "node parity_node.mjs"
   },
   "dependencies": {
-    "@tensorflow/tfjs": "^4.22.0"
+    "@tensorflow/tfjs": "4.22.0"
   }
 }

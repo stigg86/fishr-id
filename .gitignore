@@ -24,3 +24,8 @@ parity/node_modules/
 parity/package-lock.json
 *.bin
 domain_emb.npy
+
+# Commons harvest cache + thumbnails (regenerable, never committed)
+data/commons_cache/
+data/commons_thumbs/
+.venv-test/

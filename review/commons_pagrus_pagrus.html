@@ -1,0 +1,52 @@
+<!doctype html><meta charset=utf-8>
+<title>Pagrus pagrus — Commons review</title>
+<style>body{font-family:system-ui;margin:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.card{border:1px solid #ccc;border-radius:8px;padding:8px}
+.card img{width:100%;height:200px;object-fit:cover}
+.meta{font-size:12px;word-break:break-word;margin:6px 0}
+button{margin-right:6px;padding:6px 10px}</style>
+<h1>Pagrus pagrus (2 images)</h1>
+<p>Keep / drop / relabel each image, then export. Unsure in a confusion
+group = drop.</p>
+<button onclick="exportCsv()">Export commons_review.csv</button>
+<div class="grid">
+<div class="card" data-title="File:Pagrus pagrus 20-10-06.jpg">
+ <img loading="lazy" src="../data/commons_thumbs/c6355362.jpg">
+ <div class="meta"><a href="https://commons.wikimedia.org/wiki/File:Pagrus_pagrus_20-10-06.jpg">
+  File:Pagrus pagrus 20-10-06.jpg</a><br>
+  Public domain · Etrusko25
+  <br>decision: <b class="dec">pending</b></div>
+ <div class="btns">
+  <button onclick="setDec(this,'keep')">Keep</button>
+  <button onclick="setDec(this,'drop')">Drop</button>
+  <button onclick="relabel(this)">Relabel</button>
+ </div></div>
+<div class="card" data-title="File:BesugoEscaparate.jpg">
+ <img loading="lazy" src="../data/commons_thumbs/c7805063.jpg">
+ <div class="meta"><a href="https://commons.wikimedia.org/wiki/File:BesugoEscaparate.jpg">
+  File:BesugoEscaparate.jpg</a><br>
+  CC BY 3.0 · Tamorlan
+  <br>decision: <b class="dec">pending</b></div>
+ <div class="btns">
+  <button onclick="setDec(this,'keep')">Keep</button>
+  <button onclick="setDec(this,'drop')">Drop</button>
+  <button onclick="relabel(this)">Relabel</button>
+ </div></div></div>
+<script>
+const decisions={};
+function setDec(btn,dec){const c=btn.closest('.card');
+ decisions[c.dataset.title]={decision:dec,new_label:''};
+ c.querySelector('.dec').textContent=dec;}
+function relabel(btn){const c=btn.closest('.card');
+ const nl=prompt('Correct species (scientific name):'); if(!nl)return;
+ decisions[c.dataset.title]={decision:'relabel',new_label:nl};
+ c.querySelector('.dec').textContent='relabel: '+nl;}
+function exportCsv(){let csv='file_title,decision,new_label,reviewer,date\n';
+ const today=new Date().toISOString().slice(0,10);
+ for(const [t,d] of Object.entries(decisions))
+  csv+='"'+t.replaceAll('"','""')+'",'+d.decision+',"'+d.new_label+'",Stig,'+today+'\n';
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
+ a.download='commons_review.csv';a.click();}
+</script>

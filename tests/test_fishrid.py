@@ -221,6 +221,74 @@ def test_abstain_threshold_and_metrics():
     assert len(metrics.top_confusions(r, 3)) == 3
 
 
+def test_commons_attribution_and_guard():
+    from fishrid import attribution as attr
+    cm = pd.DataFrame({
+        "photo_id": ["c1", "c2", "c3"], "species": ["Sparus aurata"] * 3,
+        "artist": ['<a href="//commons.wikimedia.org/wiki/User:Lmbuga">'
+                   'Lmbuga</a>', "", ""],
+        "credit": ["Own work", "Foto &amp; Co", ""],
+        "license_short_name": ["CC BY 3.0", "CC0", None],
+        "license_bucket": ["cc_by", "cc0", "pd_self"],
+        "license_url": ["https://creativecommons.org/licenses/by/3.0", "", ""],
+        "file_page_url": ["u1", "u2", "u3"], "source": "commons"})
+    rows = attr.commons_rows(cm).set_index("photo_id")
+    assert rows.loc["c1", "attribution"] == \
+        "© Lmbuga, CC BY 3.0, via Wikimedia Commons"
+    assert rows.loc["c2", "author"] == "Foto & Co"
+    assert "no rights reserved" in rows.loc["c3", "attribution"]
+    inat = attr.inat_rows(pd.DataFrame({
+        "photo_id": ["1"], "scientific_name": ["Sparus aurata"],
+        "observer_login": ["pepe"], "observer_name": [""],
+        "license": ["CC-BY"], "attribution": ["© pepe, some rights reserved "
+                                              "(CC-BY)"],
+        "source_url": ["https://www.inaturalist.org/photos/1"]}))
+    assert inat.loc[0, "author"] == "pepe"
+    fin = attr.final_attribution(["1", "c1"], inat, attr.commons_rows(cm))
+    assert list(fin["photo_id"]) == ["c1", "1"]
+    try:
+        attr.final_attribution(["1", "c9"], inat, attr.commons_rows(cm))
+        raise AssertionError("missing attribution not caught")
+    except RuntimeError as e:
+        assert "c9" in str(e)
+
+
+def test_halve_val_by_group():
+    rng = np.random.default_rng(5)
+    n = 2000
+    labels = rng.integers(0, 4, n)
+    groups = rng.integers(0, 300, n)
+    s = splits.assign_splits(labels, groups, seed=1)
+    h = splits.halve_val(s, groups, labels, seed=1)
+    assert set(h) == {"train", "val_stop", "val_cal", "test"}
+    assert (h[s != "val"] == s[s != "val"]).all()
+    df = pd.DataFrame({"g": groups, "s": h})
+    assert (df.groupby("g")["s"].nunique() == 1).all()
+    a, b = (h == "val_stop").sum(), (h == "val_cal").sum()
+    assert 0.3 < a / (a + b) < 0.7
+
+
+def test_extend_frozen_split():
+    frozen = pd.DataFrame({
+        "photo_id": ["1", "2", "3"], "observer_id": ["a", "b", "c"],
+        "group": [0, 1, 2], "split": ["train", "test", "val_cal"],
+        "phash": ["1", "255", str(2 ** 40)]})
+    df = pd.DataFrame({
+        "photo_id": ["1", "2", "4", "5", "6", "7"],
+        "observer_id": ["a", "b", "b", "z", "y", "a"],
+        "phash": ["1", "255", "9", "254", str(2 ** 50 + 2 ** 51 + 2 ** 52), "3"]})
+    h = [np.uint64(int(x)) for x in df["phash"]]
+    fh = [np.uint64(int(x)) for x in frozen["phash"]]
+    out, rep = splits.extend_frozen_split(df, frozen, h, fh, max_dist=2)
+    got = dict(zip(out["photo_id"], out["split"]))
+    # 4: same photographer as a test image -> dropped
+    # 5: near-duplicate of test photo 2 (255 vs 254) -> dropped
+    # 6: unrelated new -> train; 7: photographer only in train -> train
+    assert got == {"1": "train", "2": "test", "6": "train", "7": "train"}, got
+    assert rep == {"kept_frozen": 2, "missing_from_manifest": 1,
+                   "new_to_train": 2, "new_dropped_leak_risk": 2}
+
+
 def test_wilson_interval_known_value():
     lo, hi = metrics.wilson_interval(81, 100)
     assert abs(lo - 0.7222) < 1e-3 and abs(hi - 0.8749) < 1e-3

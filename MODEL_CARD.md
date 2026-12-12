@@ -38,8 +38,17 @@
   (mackerel, horse mackerel, bonito, amberjack) effectively absent in v1.
   See `docs/RESEARCH_NOTE.md` §2–3.
 - **Own/angler photos in training:** _TBD (count, licence grant)_
-- **Splits:** by photographer (`observer_id`), near-duplicates removed by
-  perceptual hash. _Ratios/seed: TBD_
+- **Splits:** by photographer (`observer_id`) and visual similarity
+  (pHash ≤ 10), near-duplicates (≤ 6) removed. ~71% train / ~14% val /
+  ~14% test. Validation is halved by group: **`val_stop`** chooses the
+  checkpoint (early stopping on macro-F1, head-only model as fallback) and
+  **`val_cal`** fits the temperature and the abstain threshold. The test
+  set and field set are never used for any choice. _Seed / counts: TBD_
+- **Commons / external images:** train split only, never val/test.
+  _Count per class: TBD_
+- **Attribution:** every training image has a row in
+  `ATTRIBUTION_final.csv` (iNat and Commons); the training run refuses to
+  start otherwise.
 
 ## Evaluation
 
@@ -56,7 +65,7 @@ number**; never headline the iNat-only figure.
   before training: yes/no)_
 - 95% confidence intervals: _TBD_
 - Abstain rate / accuracy when not abstaining: _TBD_
-- Calibration (temperature, ECE): _TBD_
+- Calibration (temperature, ECE before/after, fitted on `val_cal`): _TBD_
 - Per-class recall: _TBD table_
 - Worst confusion pairs: _TBD (expect Diplodus group; mero vs abade)_
 - Browser parity test (Python vs TF.js logits): _TBD_

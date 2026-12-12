@@ -1,0 +1,107 @@
+<!doctype html><meta charset=utf-8>
+<title>Balistes capriscus — Commons review</title>
+<style>body{font-family:system-ui;margin:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.card{border:1px solid #ccc;border-radius:8px;padding:8px}
+.card img{width:100%;height:200px;object-fit:cover}
+.meta{font-size:12px;word-break:break-word;margin:6px 0}
+button{margin-right:6px;padding:6px 10px}</style>
+<h1>Balistes capriscus (7 images)</h1>
+<p>Keep / drop / relabel each image, then export. Unsure in a confusion
+group = drop.</p>
+<button onclick="exportCsv()">Export commons_review.csv</button>
+<div class="grid">
+<div class="card" data-title="File:Balistes capriscus2.jpg">
+ <img loading="lazy" src="../data/commons_thumbs/c309801.jpg">
+ <div class="meta"><a href="https://commons.wikimedia.org/wiki/File:Balistes_capriscus2.jpg">
+  File:Balistes capriscus2.jpg</a><br>
+  Public domain · No machine-readable author provided. Frédéric Mahé assumed (based on copyright claims).
+  <br>decision: <b class="dec">pending</b></div>
+ <div class="btns">
+  <button onclick="setDec(this,'keep')">Keep</button>
+  <button onclick="setDec(this,'drop')">Drop</button>
+  <button onclick="relabel(this)">Relabel</button>
+ </div></div>
+<div class="card" data-title="File:Balistes capriscus Brazil.png">
+ <img loading="lazy" src="../data/commons_thumbs/c26286568.jpg">
+ <div class="meta"><a href="https://commons.wikimedia.org/wiki/File:Balistes_capriscus_Brazil.png">
+  File:Balistes capriscus Brazil.png</a><br>
+  CC BY 3.0 · Carla Isobel Elliff
+  <br>decision: <b class="dec">pending</b></div>
+ <div class="btns">
+  <button onclick="setDec(this,'keep')">Keep</button>
+  <button onclick="setDec(this,'drop')">Drop</button>
+  <button onclick="relabel(this)">Relabel</button>
+ </div></div>
+<div class="card" data-title="File:Balistes capriscus (Balistes buniva) - Swedish Museum of Natural History - Stockholm, Sweden - DSC00724.JPG">
+ <img loading="lazy" src="../data/commons_thumbs/c42089626.jpg">
+ <div class="meta"><a href="https://commons.wikimedia.org/wiki/File:Balistes_capriscus_(Balistes_buniva)_-_Swedish_Museum_of_Natural_History_-_Stockholm,_Sweden_-_DSC00724.JPG">
+  File:Balistes capriscus (Balistes buniva) - Swedish Museum of Natural History - Stockholm, Sweden - DSC00724.JPG</a><br>
+  CC0 · Daderot
+  <br>decision: <b class="dec">pending</b></div>
+ <div class="btns">
+  <button onclick="setDec(this,'keep')">Keep</button>
+  <button onclick="setDec(this,'drop')">Drop</button>
+  <button onclick="relabel(this)">Relabel</button>
+ </div></div>
+<div class="card" data-title="File:Balistes capriscus (S1111) (30834292110).jpg">
+ <img loading="lazy" src="../data/commons_thumbs/c76840064.jpg">
+ <div class="meta"><a href="https://commons.wikimedia.org/wiki/File:Balistes_capriscus_(S1111)_(30834292110).jpg">
+  File:Balistes capriscus (S1111) (30834292110).jpg</a><br>
+  CC BY 2.0 · Smithsonian Environmental Research Center
+  <br>decision: <b class="dec">pending</b></div>
+ <div class="btns">
+  <button onclick="setDec(this,'keep')">Keep</button>
+  <button onclick="setDec(this,'drop')">Drop</button>
+  <button onclick="relabel(this)">Relabel</button>
+ </div></div>
+<div class="card" data-title="File:Balistes capriscus 2024.jpg">
+ <img loading="lazy" src="../data/commons_thumbs/c154727346.jpg">
+ <div class="meta"><a href="https://commons.wikimedia.org/wiki/File:Balistes_capriscus_2024.jpg">
+  File:Balistes capriscus 2024.jpg</a><br>
+  CC0 · Naddoddr
+  <br>decision: <b class="dec">pending</b></div>
+ <div class="btns">
+  <button onclick="setDec(this,'keep')">Keep</button>
+  <button onclick="setDec(this,'drop')">Drop</button>
+  <button onclick="relabel(this)">Relabel</button>
+ </div></div>
+<div class="card" data-title="File:Balistes capriscus (Balistes buniva) - Swedish Museum of Natural History - Stockholm, Sweden - DSC00724 (cropped).JPG">
+ <img loading="lazy" src="../data/commons_thumbs/c184698125.jpg">
+ <div class="meta"><a href="https://commons.wikimedia.org/wiki/File:Balistes_capriscus_(Balistes_buniva)_-_Swedish_Museum_of_Natural_History_-_Stockholm,_Sweden_-_DSC00724_(cropped).JPG">
+  File:Balistes capriscus (Balistes buniva) - Swedish Museum of Natural History - Stockholm, Sweden - DSC00724 (cropped).JPG</a><br>
+  CC0 · Daderot
+  <br>decision: <b class="dec">pending</b></div>
+ <div class="btns">
+  <button onclick="setDec(this,'keep')">Keep</button>
+  <button onclick="setDec(this,'drop')">Drop</button>
+  <button onclick="relabel(this)">Relabel</button>
+ </div></div>
+<div class="card" data-title="File:Tron - Balistes capriscus.jpg">
+ <img loading="lazy" src="../data/commons_thumbs/c8980260.jpg">
+ <div class="meta"><a href="https://commons.wikimedia.org/wiki/File:Tron_-_Balistes_capriscus.jpg">
+  File:Tron - Balistes capriscus.jpg</a><br>
+  CC BY 2.0 · Philippe Guillaume
+  <br>decision: <b class="dec">pending</b></div>
+ <div class="btns">
+  <button onclick="setDec(this,'keep')">Keep</button>
+  <button onclick="setDec(this,'drop')">Drop</button>
+  <button onclick="relabel(this)">Relabel</button>
+ </div></div></div>
+<script>
+const decisions={};
+function setDec(btn,dec){const c=btn.closest('.card');
+ decisions[c.dataset.title]={decision:dec,new_label:''};
+ c.querySelector('.dec').textContent=dec;}
+function relabel(btn){const c=btn.closest('.card');
+ const nl=prompt('Correct species (scientific name):'); if(!nl)return;
+ decisions[c.dataset.title]={decision:'relabel',new_label:nl};
+ c.querySelector('.dec').textContent='relabel: '+nl;}
+function exportCsv(){let csv='file_title,decision,new_label,reviewer,date\n';
+ const today=new Date().toISOString().slice(0,10);
+ for(const [t,d] of Object.entries(decisions))
+  csv+='"'+t.replaceAll('"','""')+'",'+d.decision+',"'+d.new_label+'",Stig,'+today+'\n';
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
+ a.download='commons_review.csv';a.click();}
+</script>
