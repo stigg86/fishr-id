@@ -158,3 +158,8 @@ beat the model go into the next training round (active learning).
 Regional expansion: Canary species v1 (current), UK species next (Stig's
 easiest audience to reach), worldwide as the long-term goal. Each region is a
 species list + dataset + field set; the pipeline and game are region-agnostic.
+
+Game design note (Stig): mix species worldwide in the game, not just local —
+players learn about new fish. Difficulty tiers (local/common vs exotic),
+discovery card after each guess (name, where it lives, one fact). Region packs
+still structure the model/dataset; the game draws across all of them.
